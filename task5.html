@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 20px;
+        background: #e3f2fd;
+    }
+
+    #weather-box {
+        margin: 20px auto;
+        padding: 20px;
+        background: white;
+        width: 300px;
+        border-radius: 10px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    }
+
+    input {
+        padding: 10px;
+        width: 200px;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px 15px;
+        font-size: 16px;
+        cursor: pointer;
+        background: #1976d2;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        margin-left: 5px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Weather App</h1>
+
+<input type="text" id="city" placeholder="Enter city name">
+<button onclick="getWeather()">Search</button>
+
+<div id="weather-box">
+    <h2 id="location">Location: --</h2>
+    <p id="temp">Temperature: --</p>
+    <p id="cond">Condition: --</p>
+</div>
+
+<script>
+    const apiKey = "3b2547db64a839c0086b994551cfd857";
+
+    function getWeather() {
+        let city = document.getElementById("city").value;
+
+        if (city === "") {
+            alert("Please enter a city name");
+            return;
+        }
+
+        fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("location").innerText = "Location: " + data.name;
+                document.getElementById("temp").innerText = "Temperature: " + data.main.temp + "°C";
+                document.getElementById("cond").innerText = "Condition: " + data.weather[0].description;
+            })
+            .catch(() => {
+                alert("City not found!");
+            });
+    }
+</script>
+
+</body>
+</html>
